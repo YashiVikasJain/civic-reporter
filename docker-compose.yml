@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8081:8080"           # Access Spring Boot on localhost:8081
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/reporterdb
+      SPRING_DATASOURCE_USERNAME: reporter
+      SPRING_DATASOURCE_PASSWORD: password
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: reporter
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: reporterdb
+    ports:
+      - "5432:5432"
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - "8080:8080"           # Access Adminer on localhost:8080
